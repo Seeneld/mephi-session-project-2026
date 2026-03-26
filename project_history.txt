@@ -1,0 +1,65 @@
+    1   ip a
+    2   nmcli con show
+    3   nmcli con mod "Connection1" \
+            ipv4.addresses 192.168.1.100/24 \
+            ipv4.gateway 192.168.1.1 \
+            ipv4.dns 8.8.8.8 \
+            ipv4.method manual
+    4   nmcli con up "Connection1"
+    5   hostnamectl set-hostname mephi-2026.domain.local
+    6   ping -c 4 192.168.1.1 > /tmp/network_check.txt
+    7   ping -c 4 8.8.8.8 >> /tmp/network_check.txt
+    8   lsblk
+    9   sudo fdisk /dev/sdb
+   10   sudo mkfs.ext4 -L MEPHI_DATA /dev/sdb1
+   11   sudo mkdir -p /data/mephi-web
+   12   sudo mount /dev/sdb1 /data/mephi-web
+   13   sudo fallocate -l 1G /tmp/mephi-data.img
+   14   sudo losetup /dev/loop0 /tmp/mephi-data.img
+   15   sudo mkfs.ext4 -L MEPHI_DATA /dev/loop0
+   16   sudo mkdir -p /data/mephi-web
+   17   sudo mount /dev/loop0 /data/mephi-web
+   18   sudo blkid /dev/loop0
+   19   UUID="d9ff8b03-f37d-450c-a328-d38fe0cd0249" /data/mephi-web ext4 defaults,loop 0 0
+   20   sudo mount -a
+   21   df -h
+   22   sudo mkfs.ext4 -L MEPHI_DATA /dev/sdb1
+   23   sudo mkdir -p /data/mephi-web
+   24   sudo mount /dev/sdb1 /data/mephi-web
+   25   sudo blkid
+   26   sudo nano /etc/fstab
+   27   sudo blkid /dev/loop0
+   28   UUID=d9ff8b03-f37d-450c-a328-d38fe0cd0249 /data/mephi-web ext4 defaults,loop 0 0
+   29   sudo nano /etc/fstab
+   30   sudo mount -a
+   31   df -h
+   32   sudo dnf install -y nginx
+   33   sudo systemctl enable nginx
+   34   sudo systemctl start nginx
+   35   sudo systemctl status nginx
+   36   sudo semanage fcontext -a -t httpd_sys_content_t "/data/mephi-web(/.*)?"
+   37   sudo restorecon -Rv /data/mephi-web
+   38   ls -Zd /data/mephi-web
+   39   sudo groupadd mephi-devs
+   40   sudo useradd -m -G mephi-devs mephi-admin
+   41   echo "P@ssw0rd2026" | sudo passwd --stdin mephi-admin
+   42   sudo chown mephi-admin:mephi-devs /data/mephi-web
+   43   sudo chmod 2775 /data/mephi-web
+   44   sudo chmod u-s /usr/sbin/tcpdump
+   45   sudo setcap cap_net_raw,cap_net_admin+ep /usr/sbin/tcpdump
+   46   getcap /usr/sbin/tcpdump
+   47   sudo -u mephi-admin tcpdump --help
+   48   echo "Hello from Student: M2551077" | sudo tee /data/mephi-web/index.html
+   49   curl http://localhost
+   50   curl http://127.0.0.1
+   51   sudo nano /etc/nginx/nginx.conf
+   52   sudo nginx -t
+   53   sudo systemctl restart nginx
+   54   curl http://127.0.0.1
+   55   sudo -u mephi-admin tcpdump --help
+   56   echo "root" | sudo tee /etc/ssh/denied_users
+   57   sudo nano /etc/pam.d/sshd
+   58   sudo nano /etc/pam.d/login
+   59   sudo systemctl restart sshd
+   60   ssh root@127.0.0.1
+   61   history > ~/project_history.txt
